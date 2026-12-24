@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delete account - Wanija Kirula LMS</title><body style="font:16px/1.6 sans-serif;max-width:420px;margin:auto;padding:20px">
+<h1>Delete your Wanija Kirula LMS account</h1><p>This removes your profile and all its data. It cannot be undone. Forgot your password? Email amodyabasnayaka@gmail.com.</p>
+<p><input id="m" placeholder="Mobile number 07XXXXXXXX"></p><p><input id="p" type="password" placeholder="Password"></p><p><label><input type="checkbox" id="c"> Yes, delete my account</label></p><button id="b">Delete account</button><p id="o" role="status"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://ndklxyhqmkvyjkmuyign.supabase.co','sb_publishable_7Ymyd9Sj4Wo7VC3zggvjug_fzvKes6y',{auth:{persistSession:false}});
+const $=i=>document.getElementById(i);
+$('b').onclick=async()=>{if(!$('c').checked)return $('o').textContent='Tick the box first.';
+let {error}=await db.auth.signInWithPassword({email:'m'+$('m').value.trim()+'@wanijakirula.app',password:$('p').value.trim()});
+if(!error)({error}=await db.rpc('delete_account'));
+$('o').textContent=error?error.message:'Your account was deleted.'};
+</script>
